@@ -1,0 +1,6 @@
+{
+  "name": "FreshMart Smart Grocery Admin Panel",
+  "description": "Laravel 11 + Blade + Bootstrap 5 + MySQL Admin Panel for Smart Grocery Ecommerce.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
