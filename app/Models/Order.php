@@ -18,6 +18,7 @@ class Order extends Model
     public const STATUS_SHIPPED = 'shipped';
     public const STATUS_OUT_FOR_DELIVERY = 'out_for_delivery';
     public const STATUS_DELIVERED = 'delivered';
+    public const STATUS_RETURNED = 'returned';
     public const STATUS_CANCELLED = 'cancelled';
 
     public const STATUSES = [
@@ -27,6 +28,7 @@ class Order extends Model
         self::STATUS_SHIPPED,
         self::STATUS_OUT_FOR_DELIVERY,
         self::STATUS_DELIVERED,
+        self::STATUS_RETURNED,
         self::STATUS_CANCELLED,
     ];
 
@@ -82,6 +84,7 @@ class Order extends Model
     {
         return match ($this->order_status) {
             self::STATUS_DELIVERED => 'bg-success-subtle text-success border border-success-subtle',
+            self::STATUS_RETURNED => 'bg-secondary-subtle text-secondary border border-secondary-subtle',
             self::STATUS_CANCELLED => 'bg-danger-subtle text-danger border border-danger-subtle',
             self::STATUS_PENDING => 'bg-warning-subtle text-warning-emphasis border border-warning-subtle',
             self::STATUS_CONFIRMED, self::STATUS_PROCESSING => 'bg-info-subtle text-info-emphasis border border-info-subtle',
@@ -121,6 +124,6 @@ class Order extends Model
 
     public function canBeCancelled(): bool
     {
-        return ! in_array($this->order_status, [self::STATUS_DELIVERED, self::STATUS_CANCELLED], true);
+        return ! in_array($this->order_status, [self::STATUS_DELIVERED, self::STATUS_RETURNED, self::STATUS_CANCELLED], true);
     }
 }

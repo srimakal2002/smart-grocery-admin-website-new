@@ -167,8 +167,8 @@ class OrderService
                 throw new DomainException('Cancelled orders cannot be reopened or modified.');
             }
 
-            if ($currentStatus === Order::STATUS_DELIVERED) {
-                throw new DomainException('Delivered orders cannot be changed to another status.');
+            if (in_array($currentStatus, [Order::STATUS_DELIVERED, Order::STATUS_RETURNED], true)) {
+                throw new DomainException('Delivered or returned orders cannot be changed to another status.');
             }
 
             if ($newStatus === Order::STATUS_CANCELLED) {

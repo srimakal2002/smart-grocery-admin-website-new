@@ -240,6 +240,7 @@ class PaymentManagementTest extends TestCase
         $this->assertSame('rfnd_test_999', $payment->refund_transaction_id);
         $this->assertSame($admin->id, $payment->refunded_by_admin_id);
         $this->assertSame(Payment::STATUS_REFUNDED, $payment->order->payment_status);
+        $this->assertSame(Order::STATUS_RETURNED, $payment->order->fresh()->order_status);
 
         // Duplicate refund is blocked
         $this->actingAs($admin, 'admin')

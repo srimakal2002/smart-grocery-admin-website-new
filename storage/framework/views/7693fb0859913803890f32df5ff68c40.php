@@ -128,7 +128,7 @@
             <div class="card card-clean p-4 mb-4">
                 <h6 class="fw-bold mb-3 pb-2 border-bottom">Order Status Management</h6>
 
-                <?php if(in_array($order->order_status, [\App\Models\Order::STATUS_DELIVERED, \App\Models\Order::STATUS_CANCELLED], true)): ?>
+                <?php if(in_array($order->order_status, [\App\Models\Order::STATUS_DELIVERED, \App\Models\Order::STATUS_RETURNED, \App\Models\Order::STATUS_CANCELLED], true)): ?>
                     <div class="alert alert-light border small mb-0">
                         <i class="bi bi-lock me-1 text-muted"></i>
                         This order is marked as <strong><?php echo e($order->status_label); ?></strong> and is in a final state.
