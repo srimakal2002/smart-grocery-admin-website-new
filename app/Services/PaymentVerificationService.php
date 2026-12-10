@@ -251,7 +251,10 @@ class PaymentVerificationService
                 'gateway_response' => $gatewayMeta,
             ]);
 
-            $lockedPayment->order?->update(['payment_status' => Payment::STATUS_REFUNDED]);
+            $lockedPayment->order?->update([
+                'payment_status' => Payment::STATUS_REFUNDED,
+                'order_status' => Order::STATUS_RETURNED,
+            ]);
 
             return $lockedPayment->fresh(['order', 'user', 'refundedByAdmin']);
         });

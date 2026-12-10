@@ -26,6 +26,7 @@ return new class extends Migration
                 'shipped',
                 'out_for_delivery',
                 'delivered',
+                'returned',
                 'cancelled',
             ])->default('pending')->index();
             $table->json('shipping_address_snapshot');
